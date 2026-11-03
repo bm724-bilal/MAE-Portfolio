@@ -53,6 +53,77 @@
       h2 { font-size: clamp(1.6rem, 5vw, 2.5rem); }
       p { max-width: 65ch; margin: 1rem 0 0; color: var(--muted); }
 
+      a { color: var(--accent); }
+
+      .section-heading { margin-bottom: 1.5rem; }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 1rem;
+      }
+
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #dfe7ef;
+        border-radius: 0.8rem;
+      }
+
+      .project-card img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #e7edf3;
+      }
+
+      .project-card .card-body { padding: 1.25rem; }
+      .project-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+      .project-card p { margin-top: 0.6rem; font-size: 0.95rem; }
+
+      .course-tag {
+        display: inline-block;
+        margin-bottom: 0.65rem;
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .thermo-graphic {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 9;
+        color: #dbeeff;
+        background: linear-gradient(135deg, #0b3156, #1470b8);
+        font: 700 clamp(1.2rem, 4vw, 2rem)/1.2 Georgia, serif;
+        text-align: center;
+      }
+
+      .project-detail {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .project-detail img {
+        width: 100%;
+        border-radius: 0.75rem;
+      }
+
+      .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+
+      .links a {
+        padding: 0.45rem 0.75rem;
+        border: 1px solid #bdd5e9;
+        border-radius: 0.5rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
       .status {
         display: inline-block;
         margin-top: 1.5rem;
@@ -63,6 +134,11 @@
         font-size: 0.9rem;
         font-weight: 650;
       }
+
+      @media (max-width: 650px) {
+        main { padding: 2rem 0; }
+        .project-detail { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
@@ -72,6 +148,69 @@
         <h1>Bilal's MAE Portfolio</h1>
         <p>A growing collection of engineering projects, analyses, and reflections.</p>
       </header>
+
+      <section id="course-projects">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Coursework</p>
+          <h2>MAE Projects</h2>
+          <p>Mechanical analysis, thermodynamics, and product design work from Cornell Engineering.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <img src="assets/images/engrd-2020-lifting-mechanism.png" alt="Diagram of the optimized two-dimensional lifting mechanism">
+            <div class="card-body">
+              <span class="course-tag">ENGRD 2020</span>
+              <h3>Actuated Lifting Mechanism</h3>
+              <p>A geometric and force analysis used to maximize load and lift height within a constrained workspace.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="thermo-graphic" role="img" aria-label="Temperature gradient representing heat loss from Duffield Hall">Q̇ = C(T<sub>in</sub> − T<sub>out</sub>)</div>
+            <div class="card-body">
+              <span class="course-tag">ENGRD 2210</span>
+              <h3>Duffield Hall Heating Load</h3>
+              <p>A steady-state control-volume model connecting winter temperature, heat loss, energy use, and entropy generation.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="assets/images/mae-2250-results.png" alt="Experimental spray coverage results for three nozzle configurations">
+            <div class="card-body">
+              <span class="course-tag">MAE 2250</span>
+              <h3>Spotted Lanternfly Repellent System</h3>
+              <p>A battery-powered fluid-delivery device designed to create targeted no-lay zones in vineyards.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="mae-2250-project">
+        <div class="project-detail">
+          <div>
+            <p class="eyebrow">MAE 2250 · Product Design</p>
+            <h2>Targeted Oviposition Control</h2>
+            <p>
+              This team project developed a distributed repellent system for spotted lanternflies.
+              A rotating reservoir maintains an essential-oil mixture while a pump and configurable
+              nozzle deliver controlled spray coverage. Prototype testing evaluated component fit,
+              fluid mixing, pumping, rotational speed, and effective range.
+            </p>
+            <p>
+              The stream configuration produced the strongest result, reaching a 4.5-foot radius
+              and approximately 63.6 square feet of coverage. Future work includes adapting the
+              system to irrigation infrastructure and adding environmental sensing.
+            </p>
+            <div class="links" aria-label="MAE 2250 project documents">
+              <a href="assets/documents/mae-2250-client-pitch.pdf">Client pitch</a>
+              <a href="assets/documents/mae-2250-functional-prototype.pdf">Prototype report</a>
+              <a href="assets/documents/mae-2250-client-report.pdf">Final client report</a>
+            </div>
+          </div>
+          <img src="assets/images/mae-2250-prototype.jpg" alt="Physical prototype of the spotted lanternfly repellent system">
+        </div>
+      </section>
 
       <section id="fluid-mechanical-dissection">
         <p class="eyebrow">Upcoming Project</p>

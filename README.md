@@ -10,4 +10,4 @@ This repository contains Bilal's Mechanical and Aerospace Engineering portfolio.
 
 ## Fluid-Mechanical Dissection
 
-We are taking apart a tower fan. The project has a dedicated portfolio page for the dissection and accompanying explanation of the fluid mechanics that underpin its operation.
+For MAE 3230, our team dissected and analyzed a cross-flow keg fan. The dedicated project page documents the fluid-mechanical analysis, individual contributions, division of labor, and project videos.

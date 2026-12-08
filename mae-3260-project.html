@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An MAE 3260 system-dynamics project modeling cardiovascular pressure and pacemaker intervention.">
+    <title>MAE 3260: Mending a Broken Heart | Bilal's MAE Portfolio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #5c667a;
+        --accent: #145da0;
+        --surface: #ffffff;
+        --background: #eef3f8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--background);
+        font: 1rem/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(1000px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 3rem 0 5rem;
+      }
+
+      a { color: var(--accent); }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      article {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        background: var(--surface);
+        border-radius: 1rem;
+        box-shadow: 0 1rem 3rem rgb(23 32 51 / 8%);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.5rem;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 14ch;
+        margin: 0;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 1.05;
+      }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        line-height: 1.2;
+      }
+
+      .lead {
+        max-width: 65ch;
+        margin: 1.5rem 0 0;
+        color: var(--ink);
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        font-weight: 650;
+      }
+
+      .project-body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        margin: 2rem 0 0;
+        padding-top: 2rem;
+        color: var(--muted);
+        border-top: 1px solid #dfe7ef;
+      }
+
+      .project-body p { margin: 0; }
+
+      .report { margin-top: 2.5rem; }
+
+      .report-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .report-header h2 { margin: 0; }
+
+      .report-header a {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .pdf-frame {
+        width: 100%;
+        height: min(78vh, 850px);
+        min-height: 540px;
+        border: 1px solid #cad5df;
+        border-radius: 0.75rem;
+        background: #f6f8fa;
+      }
+
+      @media (max-width: 680px) {
+        main { padding-top: 2rem; }
+        .project-body { grid-template-columns: 1fr; }
+        .report-header { align-items: flex-start; flex-direction: column; }
+        .pdf-frame { min-height: 480px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html#course-projects">← Back to portfolio</a>
+      <article>
+        <p class="eyebrow">MAE 3260 · System Dynamics</p>
+        <h1>Mending a Broken Heart</h1>
+        <p class="lead">
+          A system-dynamics model of cardiovascular pressure and pacemaker intervention using
+          the heart's two-element Windkessel model as an analog to an RC circuit.
+        </p>
+
+        <div class="project-body">
+          <section>
+            <h2>Project overview</h2>
+            <p>
+              Our group translated blood flow, arterial pressure, vascular resistance, and arterial
+              compliance into an electrical-circuit model. We derived the governing differential
+              equation, transfer function, state-space representation, and block diagram, then used
+              realistic physiological parameters to study normal rhythm, bradycardia, a missed
+              heartbeat, and pacemaker-assisted correction. The simulations showed how heartbeat
+              timing affects arterial pressure and how feedback intervention can reduce dangerous
+              pressure loss.
+            </p>
+          </section>
+
+          <section>
+            <h2>My contribution</h2>
+            <p>
+              I focused on creating the heart-as-an-RC-circuit simulation. I implemented the model
+              so that each heartbeat appeared as a time-dependent flow pulse, evaluated the four
+              heartbeat scenarios, and plotted volumetric flow, heartbeat timing, and arterial
+              pressure. This work helped turn an abstract biological system into a quantitative
+              simulation that clearly illustrated the effects of irregular rhythms and pacemaker
+              intervention.
+            </p>
+          </section>
+        </div>
+
+        <section class="report" aria-labelledby="report-heading">
+          <div class="report-header">
+            <h2 id="report-heading">Final group report</h2>
+            <a href="assets/documents/mae-3260-mending-a-broken-heart.pdf">Open or download PDF</a>
+          </div>
+          <object
+            class="pdf-frame"
+            data="assets/documents/mae-3260-mending-a-broken-heart.pdf"
+            type="application/pdf">
+            <p>
+              This browser cannot display the embedded PDF.
+              <a href="assets/documents/mae-3260-mending-a-broken-heart.pdf">Open the report instead.</a>
+            </p>
+          </object>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

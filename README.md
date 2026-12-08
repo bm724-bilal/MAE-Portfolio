@@ -7,6 +7,7 @@ This repository contains Bilal's Mechanical and Aerospace Engineering portfolio.
 - ENGRD 2020: Actuated Lifting Mechanism
 - ENGRD 2210: Duffield Hall Heating Load Analysis
 - MAE 2250: Targeted Oviposition Control for Spotted Lanternflies
+- MAE 3260: Mending a Broken Heart - cardiovascular and pacemaker system-dynamics simulation
 
 ## Fluid-Mechanical Dissection
 

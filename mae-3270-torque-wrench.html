@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MAE 3270 torque wrench design using hand calculations, MATLAB, CAD, and ANSYS finite element analysis.">
+    <title>MAE 3270: Torque Wrench Design | Bilal's MAE Portfolio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #5c667a;
+        --accent: #145da0;
+        --accent-dark: #0b3156;
+        --line: #dfe7ef;
+        --surface: #ffffff;
+        --background: #eef3f8;
+        --code: #101827;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--background);
+        font: 1rem/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(1080px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 3rem 0 5rem;
+      }
+
+      a { color: var(--accent); }
+      img { display: block; max-width: 100%; }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      article {
+        overflow: hidden;
+        background: var(--surface);
+        border-radius: 1rem;
+        box-shadow: 0 1rem 3rem rgb(23 32 51 / 8%);
+      }
+
+      .hero, .content-section { padding: clamp(1.5rem, 5vw, 4rem); }
+      .hero { padding-bottom: 2.5rem; }
+      .content-section { border-top: 1px solid var(--line); }
+
+      .eyebrow {
+        margin: 0 0 0.5rem;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3 { color: var(--ink); line-height: 1.15; }
+      h1 { max-width: 14ch; margin: 0; font-size: clamp(2.5rem, 8vw, 5rem); }
+      h2 { margin: 0 0 1.25rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+      h3 { margin: 0 0 0.65rem; font-size: 1.15rem; }
+
+      p { margin: 0 0 1rem; color: var(--muted); }
+      p:last-child { margin-bottom: 0; }
+
+      .lead {
+        max-width: 65ch;
+        margin-top: 1.5rem;
+        color: var(--ink);
+        font-size: clamp(1.15rem, 3vw, 1.45rem);
+        font-weight: 650;
+      }
+
+      .meta, .button-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+      .meta { margin-top: 1.5rem; }
+
+      .chip {
+        padding: 0.35rem 0.7rem;
+        color: var(--accent-dark);
+        background: #e7f2fc;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+
+      .button-row { margin-top: 1.5rem; }
+      .button {
+        display: inline-block;
+        padding: 0.55rem 0.85rem;
+        border: 1px solid #bdd5e9;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+      .result-grid, .two-column, .three-column, .downloads {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .result-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .two-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .three-column { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .metric, .card, .download-card, details {
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        background: #fbfcfe;
+      }
+
+      .metric span { display: block; color: var(--muted); font-size: 0.82rem; }
+      .metric strong { display: block; margin-top: 0.15rem; font-size: 1.3rem; line-height: 1.2; }
+      .metric small { color: var(--muted); }
+
+      .figure { margin: 1.5rem 0 0; }
+      .figure img { width: 100%; border: 1px solid var(--line); border-radius: 0.75rem; }
+      .figure figcaption { margin-top: 0.65rem; color: var(--muted); font-size: 0.9rem; }
+
+      .figure-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .figure-grid .figure { margin: 0; }
+
+      .table-wrap { overflow-x: auto; margin-top: 1rem; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      th { color: var(--ink); background: #f4f7fa; font-size: 0.9rem; }
+      td { color: var(--muted); }
+
+      .note {
+        margin-top: 1rem;
+        padding: 1rem;
+        color: var(--accent-dark);
+        background: #eaf4fc;
+        border-left: 4px solid var(--accent);
+        border-radius: 0.4rem;
+      }
+
+      .code-panel { margin-top: 1rem; }
+      summary { cursor: pointer; color: var(--ink); font-weight: 750; }
+      pre {
+        max-height: 620px;
+        overflow: auto;
+        margin: 1rem 0 0;
+        padding: 1rem;
+        color: #d9e7f5;
+        background: var(--code);
+        border-radius: 0.6rem;
+        font: 0.82rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        white-space: pre;
+      }
+
+      .download-card a { font-weight: 750; text-decoration: none; }
+      .download-card p { margin: 0.35rem 0 0; font-size: 0.9rem; }
+
+      .reflection-list { display: grid; gap: 1rem; }
+      .reflection-list .card p { margin: 0; }
+
+      @media (max-width: 800px) {
+        .result-grid, .three-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 620px) {
+        main { padding-top: 2rem; }
+        .result-grid, .two-column, .three-column, .figure-grid, .downloads { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html#mae-3270-project">← Back to portfolio</a>
+      <article>
+        <header class="hero">
+          <p class="eyebrow">MAE 3270 · Mechanics of Engineering Materials</p>
+          <h1>Torque Wrench Design</h1>
+          <p class="lead">
+            Designed a 3/8-inch-drive indicating torque wrench for 600 in-lbf using hand
+            calculations, MATLAB, CAD, and ANSYS.
+          </p>
+          <div class="meta" aria-label="Project details">
+            <span class="chip">AISI 4340 steel</span>
+            <span class="chip">600 in-lbf</span>
+            <span class="chip">MATLAB + ANSYS</span>
+            <span class="chip">Worked with Diya Sheth</span>
+          </div>
+          <div class="button-row">
+            <a class="button primary" href="assets/documents/mae-3270-torque-wrench-report.pdf">Open final report</a>
+            <a class="button" href="assets/code/torque_wrench_design.m" download>Download MATLAB code</a>
+          </div>
+        </header>
+
+        <section class="content-section" aria-labelledby="baseline-heading">
+          <p class="eyebrow">5.1 · Baseline design</p>
+          <h2 id="baseline-heading">Hand calculations and FEM</h2>
+          <div class="result-grid">
+            <div class="metric"><span>Hand stress</span><strong>35.56 ksi</strong><small>maximum normal</small></div>
+            <div class="metric"><span>FEM stress</span><strong>96.156 ksi</strong><small>maximum normal</small></div>
+            <div class="metric"><span>Hand deflection</span><strong>0.4214 in</strong><small>at load point</small></div>
+            <div class="metric"><span>FEM deflection</span><strong>0.46661 in</strong><small>at load point</small></div>
+          </div>
+
+          <div class="figure-grid">
+            <figure class="figure">
+              <a href="assets/images/mae-3270-baseline-normal-stress.png">
+                <img src="assets/images/mae-3270-baseline-normal-stress.png" alt="ANSYS normal-stress contour for the baseline torque wrench showing a maximum of 96.156 ksi" loading="lazy">
+              </a>
+              <figcaption>Baseline normal stress. The peak occurs at the drive-handle connection.</figcaption>
+            </figure>
+            <figure class="figure">
+              <a href="assets/images/mae-3270-baseline-deflection.png">
+                <img src="assets/images/mae-3270-baseline-deflection.png" alt="ANSYS directional-deformation contour for the baseline torque wrench showing 0.46661 inches at the loaded end" loading="lazy">
+              </a>
+              <figcaption>Baseline load-point deflection in the force direction.</figcaption>
+            </figure>
+          </div>
+
+          <div class="two-column" style="margin-top: 1.5rem;">
+            <div class="card">
+              <h3>Stress comparison</h3>
+              <p>FEM is 170.4% higher. The beam model misses the local stress concentration at the drive-handle joint.</p>
+            </div>
+            <div class="card">
+              <h3>Deflection comparison</h3>
+              <p>FEM is 10.73% higher. The 3D model includes drive and shear deformation that the beam equation leaves out.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="design-heading">
+          <p class="eyebrow">5.2.1 · Improved design results</p>
+          <h2 id="design-heading">CAD and material selection</h2>
+          <figure class="figure">
+            <a href="assets/images/mae-3270-cad-dimensions.png">
+              <img src="assets/images/mae-3270-cad-dimensions.png" alt="Dimensioned CAD model of the improved torque wrench" loading="lazy">
+            </a>
+            <figcaption>Improved geometry. Dimensions are in inches.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Material</th><th>Young's modulus</th><th>Yield strength</th><th>Fracture toughness</th><th>Fatigue strength</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AISI 4340, quenched and tempered</td><td>30.5 × 10<sup>6</sup> psi</td><td>217 ksi</td><td>71.9 ksi√in</td><td>104 ksi</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">AISI 4340 offered the best mix of strength, fracture toughness, cost, and recyclability. Fatigue set the analytical stress limit at 69.33 ksi.</p>
+        </section>
+
+        <section class="content-section" aria-labelledby="fem-heading">
+          <p class="eyebrow">Loads, boundary conditions, and FEM</p>
+          <h2 id="fem-heading">ANSYS setup and results</h2>
+          <div class="two-column">
+            <div class="card">
+              <h3>Model setup</h3>
+              <p>The upper 0.4 in of the drive was fixed. A 27.273 lbf lateral force was applied 22 in from the drive center, producing 600 in-lbf.</p>
+            </div>
+            <div class="card">
+              <h3>Mesh</h3>
+              <p>A MultiZone mesh used a 0.25 in global element size and 0.06 in elements around the drive.</p>
+            </div>
+          </div>
+
+          <figure class="figure">
+            <a href="assets/images/mae-3270-loads-boundary.png">
+              <img src="assets/images/mae-3270-loads-boundary.png" alt="ANSYS model showing the fixed support and applied lateral force" loading="lazy">
+            </a>
+            <figcaption>Applied load and fixed-support boundary condition.</figcaption>
+          </figure>
+
+          <div class="figure-grid">
+            <figure class="figure">
+              <a href="assets/images/mae-3270-improved-normal-stress.png">
+                <img src="assets/images/mae-3270-improved-normal-stress.png" alt="Improved torque wrench normal-stress contour showing a maximum of 92.558 ksi" loading="lazy">
+              </a>
+              <figcaption>Maximum normal stress: 92.558 ksi.</figcaption>
+            </figure>
+            <figure class="figure">
+              <a href="assets/images/mae-3270-improved-deflection.png">
+                <img src="assets/images/mae-3270-improved-deflection.png" alt="Improved torque wrench directional-deformation contour showing 1.2477 inches" loading="lazy">
+              </a>
+              <figcaption>Load-point deflection: 1.2477 in.</figcaption>
+            </figure>
+          </div>
+
+          <div class="result-grid" style="margin-top: 1.5rem;">
+            <div class="metric"><span>Normal stress</span><strong>92.558 ksi</strong><small>FEM maximum</small></div>
+            <div class="metric"><span>Deflection</span><strong>1.2477 in</strong><small>FEM load point</small></div>
+            <div class="metric"><span>Sensitivity</span><strong>0.002080</strong><small>in/(in-lbf)</small></div>
+            <div class="metric"><span>Vs. baseline</span><strong>+167.4%</strong><small>deflection</small></div>
+          </div>
+
+          <p class="note">The design passes the deflection target and nominal safety factors. The local FEM von Mises stress gives a 1.35 safety factor, so the drive-handle fillet still needs work.</p>
+
+          <figure class="figure">
+            <a href="assets/images/mae-3270-improved-von-mises.png">
+              <img src="assets/images/mae-3270-improved-von-mises.png" alt="Improved torque wrench equivalent von Mises stress contour showing 160.93 ksi" loading="lazy">
+            </a>
+            <figcaption>Equivalent von Mises stress: 160.93 ksi at the drive-handle transition.</figcaption>
+          </figure>
+        </section>
+
+        <section class="content-section" aria-labelledby="manufacturing-heading">
+          <p class="eyebrow">Weight, cost, and material considerations</p>
+          <h2 id="manufacturing-heading">Design tradeoffs</h2>
+          <div class="result-grid">
+            <div class="metric"><span>Weight</span><strong>1.326 lb</strong><small>calculated volume</small></div>
+            <div class="metric"><span>Material cost</span><strong>$1.18</strong><small>raw material only</small></div>
+            <div class="metric"><span>Recyclability</span><strong>Yes</strong><small>about 40% recycled supply</small></div>
+            <div class="metric"><span>Machinability</span><strong>31 sfm</strong><small>protective coating recommended</small></div>
+          </div>
+          <div class="two-column" style="margin-top: 1.5rem;">
+            <div class="card">
+              <h3>Corrosion</h3>
+              <p>Freshwater resistance is acceptable, but a coating would improve service life and reduce corrosion risk.</p>
+            </div>
+            <div class="card">
+              <h3>Design iterations</h3>
+              <p>MATLAB tested 6,400 handle combinations. Of those, 329 met the analytical deflection and safety-factor constraints.</p>
+            </div>
+          </div>
+          <figure class="figure">
+            <a href="assets/images/mae-3270-design-iterations.png">
+              <img src="assets/images/mae-3270-design-iterations.png" alt="Scatter plot of load-point deflection against handle weight for acceptable torque-wrench designs" loading="lazy">
+            </a>
+            <figcaption>Deflection-weight tradeoff for acceptable MATLAB design iterations.</figcaption>
+          </figure>
+        </section>
+
+        <section class="content-section" aria-labelledby="reflection-heading">
+          <p class="eyebrow">5.2.2 · Reflection</p>
+          <h2 id="reflection-heading">What comes next</h2>
+          <div class="reflection-list">
+            <div class="card">
+              <h3>Manufacturing and product factors</h3>
+              <p>Next checks: production cost, tool life, coatings, tolerances, grip comfort, calibration, misuse cases, and torque-tool safety standards.</p>
+            </div>
+            <div class="card">
+              <h3>Skills still needed</h3>
+              <p>Skills to build: DFM, heat treatment, machining, tolerance analysis, fatigue testing, calibration, and supplier pricing.</p>
+            </div>
+            <div class="card">
+              <h3>How I would close the gaps</h3>
+              <p>Use standards and handbooks, talk with manufacturing engineers and vendors, review test data, build prototypes, and test the final design.</p>
+            </div>
+            <div class="card">
+              <h3>Lifelong learning</h3>
+              <p>Engineering tools and standards keep changing. I plan to learn through project work, short courses, professional societies, mentors, and regular technical reading.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="code-heading">
+          <p class="eyebrow">MATLAB</p>
+          <h2 id="code-heading">Design search code</h2>
+          <p>The script reproduces the baseline calculation, screens the improved geometry, ranks acceptable designs by deflection, and plots the weight-deflection tradeoff.</p>
+          <div class="button-row">
+            <a class="button" href="assets/code/torque_wrench_design.m" download>Download .m file</a>
+            <a class="button" href="assets/documents/mae-3270-matlab-output.pdf">Open code and output PDF</a>
+          </div>
+          <details class="code-panel">
+            <summary>View full MATLAB source</summary>
+            <pre><code id="matlab-code">Loading source…</code></pre>
+          </details>
+        </section>
+
+        <section class="content-section" aria-labelledby="files-heading">
+          <p class="eyebrow">Project files</p>
+          <h2 id="files-heading">Reports, CAD, and ANSYS</h2>
+          <div class="downloads">
+            <div class="download-card"><a href="assets/documents/mae-3270-torque-wrench-report.pdf">Final project report</a><p>Complete calculations, selection process, FEM results, and reflection.</p></div>
+            <div class="download-card"><a href="assets/documents/mae-3270-project-brief.pdf">Assignment brief</a><p>Original design requirements and portfolio checklist.</p></div>
+            <div class="download-card"><a href="assets/cad/mae3270-torque-wrench.step" download>Improved CAD (.step)</a><p>Neutral 3D CAD exchange file.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.dsco" download>Baseline CAD (.dsco)</a><p>ANSYS Discovery/SpaceClaim model.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.wbpz" download>Baseline ANSYS archive (.wbpz)</a><p>Packaged baseline Workbench project.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-improved.wbpz" download>Improved ANSYS archive (.wbpz)</a><p>Packaged improved-design Workbench project.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.wbpj" download>Baseline Workbench file (.wbpj)</a><p>Standalone project file for reference.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-improved.wbpj" download>Improved Workbench file (.wbpj)</a><p>Standalone project file for reference.</p></div>
+          </div>
+
+        </section>
+      </article>
+    </main>
+    <script>
+      fetch('assets/code/torque_wrench_design.m')
+        .then((response) => {
+          if (!response.ok) throw new Error('Source unavailable');
+          return response.text();
+        })
+        .then((source) => { document.getElementById('matlab-code').textContent = source.trim(); })
+        .catch(() => { document.getElementById('matlab-code').textContent = 'Open the downloadable .m file to view the source.'; });
+    </script>
+  </body>
+</html>

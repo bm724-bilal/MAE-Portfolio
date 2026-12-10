@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="MAE 3270 torque wrench design using hand calculations, MATLAB, CAD, and ANSYS finite element analysis.">
-    <title>MAE 3270: Torque Wrench Design | Bilal's MAE Portfolio</title>
+    <title>MAE 3270: Torque Wrench Design and Analysis | Bilal's MAE Portfolio</title>
     <style>
       :root {
         color-scheme: light;
@@ -202,325 +202,130 @@
       <a class="back" href="index.html#mae-3270-project">← Back to portfolio</a>
       <article>
         <header class="hero">
-          <p class="eyebrow">MAE 3270 · Mechanics of Engineering Materials</p>
-          <h1>Torque Wrench Design</h1>
-          <p class="lead">
-            Designed a 3/8-inch-drive indicating torque wrench for 600 in-lbf using hand
-            calculations, MATLAB, CAD, and ANSYS.
-          </p>
-          <div class="meta" aria-label="Project details">
-            <span class="chip">AISI 4340 steel</span>
-            <span class="chip">600 in-lbf</span>
-            <span class="chip">MATLAB + ANSYS</span>
-            <span class="chip">Worked with Diya Sheth</span>
-          </div>
-          <div class="button-row">
-            <a class="button primary" href="assets/code/torque_wrench_design.m" download>Download MATLAB code</a>
-          </div>
+          <p class="eyebrow">MAE 3270 · Fall 2026</p>
+          <h1>Torque Wrench Design and Analysis</h1>
+          <p class="lead">Bilal Mahmood and Diya Sheth</p>
         </header>
 
+        <section class="content-section" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Project Overview</h2>
+          <p>The purpose of this project was to design a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch square drive and a rated torque of 600 in-lbf. Our main goal was to increase the sensitivity of the wrench while ensuring that it met the strength, fracture, and fatigue requirements. Other factors that we considered throughout the design process included material cost, weight, machinability, corrosion resistance, and recyclability.</p>
+          <p>To develop and evaluate our design, we used hand calculations, Granta EduPack, MATLAB, Autodesk Fusion 360, and ANSYS.</p>
+          <h3 class="subsection">Design Requirements</h3>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Requirement</th></tr></thead><tbody>
+            <tr><td>Rated torque</td><td>600 in-lbf</td></tr><tr><td>Square drive size</td><td>0.375 in</td></tr><tr><td>Load point deflection</td><td>≥ 1 in</td></tr><tr><td>Strength safety factor</td><td>≥ 2</td></tr><tr><td>Fracture safety factor</td><td>≥ 2</td></tr><tr><td>Fatigue safety factor</td><td>≥ 1.5</td></tr><tr><td>Fatigue life</td><td>100,000 cycles</td></tr><tr><td>Stress ratio</td><td>−1</td></tr><tr><td>Assumed crack depth</td><td>0.04 in</td></tr>
+          </tbody></table></div>
+        </section>
+
         <section class="content-section" aria-labelledby="baseline-heading">
-          <p class="eyebrow">5.1 · Baseline design</p>
-          <h2 id="baseline-heading">Baseline hand calculations and FEM</h2>
+          <h2 id="baseline-heading">1. Baseline Design</h2>
+          <h3>1.1 Analytical Results</h3>
+          <p>The baseline design provided to us consists of an M42 steel handle with a moment arm of 16 inches, a width of 0.45 inches, and a thickness of 0.50 inches. For our hand calculations, we modeled the handle as a uniform rectangular cantilever beam using Euler-Bernoulli beam theory.</p>
+          <p>We assumed that the material behaved linearly elastically, the fatigue loading was fully reversed, and there was an edge crack with a depth of 0.04 inches. We neglected localized stress concentrations and deformation of the drive for our initial calculations.</p>
+          <p>The equations we used to evaluate the baseline design were:</p>
+          <div class="calculation">Applied force: P = T/L<br>Maximum normal stress: σ<sub>max</sub> = 6T/(bh²)<br>Load point deflection: δ = 4TL²/(Ebh³)<br>Strength safety factor: X<sub>0</sub> = σ<sub>u</sub>/σ<sub>max</sub><br>Fracture safety factor: X<sub>K</sub> = K<sub>IC</sub>/[1.12σ<sub>max</sub>√(πa)]<br>Fatigue safety factor: X<sub>S</sub> = S<sub>f</sub>/σ<sub>max</sub></div>
+          <p>Using these equations, we obtained the following results:</p>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Baseline Result</th><th>Requirement</th></tr></thead><tbody>
+            <tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>N/A</td></tr><tr><td>Load point deflection</td><td>0.4214 in</td><td>≥ 1 in</td></tr><tr><td>Strength safety factor</td><td>10.41</td><td>≥ 2</td></tr><tr><td>Fracture safety factor</td><td>1.06</td><td>≥ 2</td></tr><tr><td>Fatigue safety factor</td><td>4.22</td><td>≥ 1.5</td></tr><tr><td>Estimated handle weight</td><td>1.044 lb</td><td>N/A</td></tr><tr><td>Estimated handle material cost</td><td>$6.26</td><td>N/A</td></tr>
+          </tbody></table></div>
+          <p>From our calculations, we can see that the baseline design meets the strength and fatigue requirements but fails to meet the deflection and fracture safety factor requirements. As a result, we wanted to focus on increasing the deflection and fracture resistance of our design without compromising its strength and fatigue resistance.</p>
 
-          <h3>Baseline design parameters</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Symbol</th><th>Value</th></tr></thead>
-            <tbody>
-              <tr><td>Material</td><td>-</td><td>M42 steel</td></tr>
-              <tr><td>Rated torque</td><td>T</td><td>600 in-lbf</td></tr>
-              <tr><td>Handle length</td><td>L</td><td>16 in</td></tr>
-              <tr><td>Handle width</td><td>h</td><td>0.45 in</td></tr>
-              <tr><td>Handle thickness</td><td>b</td><td>0.50 in</td></tr>
-              <tr><td>Young's modulus</td><td>E</td><td>32 × 10<sup>6</sup> psi</td></tr>
-              <tr><td>Poisson's ratio</td><td>ν</td><td>0.29</td></tr>
-              <tr><td>Ultimate tensile strength</td><td>σ<sub>u</sub></td><td>370 ksi</td></tr>
-              <tr><td>Fracture toughness</td><td>K<sub>IC</sub></td><td>15 ksi√in</td></tr>
-              <tr><td>Fatigue strength at 10<sup>5</sup> cycles</td><td>S<sub>f</sub></td><td>150 ksi</td></tr>
-              <tr><td>Crack depth</td><td>a</td><td>0.04 in</td></tr>
-              <tr><td>Density</td><td>ρ</td><td>0.29 lb/in³</td></tr>
-              <tr><td>Material price</td><td>C<sub>m</sub></td><td>$6/lb</td></tr>
-            </tbody>
-          </table></div>
-
-          <h3 class="subsection">Hand calculations</h3>
-          <div class="calculation">
-            Applied force: P = T/L = 600/16 = 37.50 lbf<br>
-            Area moment of inertia: I<sub>z</sub> = bh³/12 = (0.50)(0.45)³/12 = 0.003797 in⁴<br>
-            Maximum normal stress: σ<sub>max</sub> = 6T/(bh²) = 6(600)/[(0.50)(0.45)²] = 35.56 ksi<br>
-            Load-point deflection: δ = 4TL²/(Ebh³) = 4(600)(16)²/[(32 × 10⁶)(0.50)(0.45)³] = 0.4214 in<br>
-            Static safety factor: X<sub>0</sub> = σ<sub>u</sub>/σ<sub>max</sub> = 370/35.56 = 10.41<br>
-            Stress intensity: K<sub>I</sub> = 1.12σ<sub>max</sub>√(πa) = 1.12(35.56)√[π(0.04)] = 14.12 ksi√in<br>
-            Fracture safety factor: X<sub>K</sub> = K<sub>IC</sub>/K<sub>I</sub> = 15/14.12 = 1.06<br>
-            Fatigue safety factor: X<sub>S</sub> = S<sub>f</sub>/σ<sub>a</sub> = 150/35.56 = 4.22<br>
-            Handle volume: V = Lbh = (16)(0.50)(0.45) = 3.60 in³<br>
-            Handle weight: W = ρV = (0.29)(3.60) = 1.044 lb<br>
-            Material cost: C = WC<sub>m</sub> = (1.044)(6) = $6.26<br>
-            Sensitivity: S = δ/T = 0.4214/600 = 7.023 × 10<sup>-4</sup> in/(in-lbf)
-          </div>
-
-          <h3>Baseline analytical results</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Calculated</th><th>Provided</th><th>Requirement</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>Deflection</td><td>0.4214 in</td><td>0.421 in</td><td>≥ 1 in</td><td>Fail</td></tr>
-              <tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>35.56 ksi</td><td>N/A</td><td>N/A</td></tr>
-              <tr><td>Static safety factor</td><td>10.41</td><td>10.4</td><td>≥ 2</td><td>Pass</td></tr>
-              <tr><td>Fracture safety factor</td><td>1.06</td><td>1.06</td><td>≥ 2</td><td>Fail</td></tr>
-              <tr><td>Fatigue safety factor</td><td>4.22</td><td>4.22</td><td>≥ 1.5</td><td>Pass</td></tr>
-              <tr><td>Weight</td><td>1.044 lb</td><td>1.04 lb</td><td>Minimize</td><td>N/A</td></tr>
-              <tr><td>Material cost</td><td>$6.26</td><td>$6.26</td><td>Minimize</td><td>N/A</td></tr>
-            </tbody>
-          </table></div>
-
-          <h3 class="subsection">Baseline FEM setup</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Simulation parameter</th><th>Value</th></tr></thead>
-            <tbody>
-              <tr><td>Material</td><td>M42 steel</td></tr>
-              <tr><td>Young's modulus</td><td>32 × 10<sup>6</sup> psi</td></tr>
-              <tr><td>Poisson's ratio</td><td>0.29</td></tr>
-              <tr><td>Rated torque</td><td>600 in-lbf</td></tr>
-              <tr><td>Applied lateral force</td><td>37.5 lbf</td></tr>
-              <tr><td>Global element size</td><td>0.25 in</td></tr>
-              <tr><td>Drive element size</td><td>0.06 in</td></tr>
-              <tr><td>Mesh method</td><td>MultiZone</td></tr>
-              <tr><td>Boundary condition</td><td>Zero displacement at upper 0.4 in of drive</td></tr>
-            </tbody>
-          </table></div>
-
-          <h3 class="subsection">Baseline FEM results</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Hand calculation</th><th>FEM</th><th>Percent increase</th></tr></thead>
-            <tbody>
-              <tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>96.156 ksi</td><td>170.4%</td></tr>
-              <tr><td>Load-point deflection</td><td>0.4214 in</td><td>0.46661 in</td><td>10.73%</td></tr>
-            </tbody>
-          </table></div>
-
+          <h3 class="subsection">1.2 Finite Element Analysis</h3>
+          <p>We imported the baseline CAD model provided to us into ANSYS to perform a static structural analysis. We constrained the upper 0.4 inches of the square drive to have zero displacement and applied a lateral force of 37.5 lbf at the load point.</p>
+          <p>We used a MultiZone mesh with a global element size of 0.25 inches and a smaller element size of 0.06 inches at the drive to better capture the stresses in that region.</p>
           <div class="figure-grid">
-            <figure class="figure"><a href="assets/images/mae-3270-baseline-normal-stress.png"><img src="assets/images/mae-3270-baseline-normal-stress.png" alt="ANSYS normal-stress contour for the baseline torque wrench showing a maximum of 96.156 ksi" loading="lazy"></a><figcaption>Baseline normal stress: 96.156 ksi maximum at the drive-handle connection.</figcaption></figure>
-            <figure class="figure"><a href="assets/images/mae-3270-baseline-deflection.png"><img src="assets/images/mae-3270-baseline-deflection.png" alt="ANSYS directional-deformation contour for the baseline torque wrench showing 0.46661 inches at the loaded end" loading="lazy"></a><figcaption>Baseline load-point deflection: 0.46661 in.</figcaption></figure>
+            <figure class="figure"><a href="assets/images/mae-3270-baseline-deflection.png"><img src="assets/images/mae-3270-baseline-deflection.png" alt="X-directional deformation of the baseline torque wrench" loading="lazy"></a><figcaption>Figure 1: X-directional deformation of the baseline torque wrench.</figcaption></figure>
+            <figure class="figure"><a href="assets/images/mae-3270-baseline-normal-stress.png"><img src="assets/images/mae-3270-baseline-normal-stress.png" alt="Z-direction normal stress at the baseline drive-handle connection" loading="lazy"></a><figcaption>Figure 2: Z-direction normal stress distribution at the drive-handle connection.</figcaption></figure>
           </div>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Analytical</th><th>FEM</th></tr></thead><tbody><tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>96.156 ksi</td></tr><tr><td>Load point deflection</td><td>0.4214 in</td><td>0.46661 in</td></tr></tbody></table></div>
 
-          <h3 class="subsection">How do the FEM and hand-calculated maximum normal stresses compare?</h3>
-          <div class="calculation">Percentage difference = [(96.156 - 35.56)/35.56] × 100 = 170.4%</div>
-          <p>The FEM maximum normal stress is 170.4% higher than the analytical prediction. This difference is primarily attributed to the stress concentration at the drive-handle connection, as shown in the FEM contour plot. The hand calculations assume a uniform rectangular cantilever beam and neglect localized stress concentrations.</p>
-
-          <h3 class="subsection">How do the FEM and hand-calculated displacements compare?</h3>
-          <div class="calculation">Percentage difference = [(0.46661 - 0.4214)/0.4214] × 100 = 10.73%</div>
-          <p>The FEM displacement is 10.73% higher than the analytical prediction. This difference is likely due to the simplifying assumptions of Euler-Bernoulli beam theory, which neglects shear deformation and deformation of the drive. The FEM model accounts for the three-dimensional geometry and additional compliance of the wrench.</p>
+          <h3 class="subsection">1.3 Comparison of Hand Calculations and FEM</h3>
+          <p><strong>How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?</strong></p>
+          <p>The maximum normal stress we obtained from FEM was 170.4% higher than what we obtained from our hand calculations. This large difference can mainly be attributed to the stress concentration at the connection between the drive and the handle, which can be seen in Figure 2. In our hand calculations, we assumed that the handle was a uniform rectangular cantilever beam, meaning that we didn't account for the stress concentrations caused by the actual geometry of the wrench.</p>
+          <p><strong>How do the FEM and hand-calculated displacements compare? If they differ, why?</strong></p>
+          <p>The displacement we obtained from FEM was 10.73% higher than the displacement we calculated by hand. This difference is likely due to the assumptions we made when using Euler-Bernoulli beam theory, as we neglected shear deformation and deformation of the drive itself. Unlike our hand calculations, FEM accounts for the three-dimensional geometry of the wrench and allows for deformation in other parts of the wrench.</p>
         </section>
 
-        <section class="content-section" aria-labelledby="design-heading">
-          <p class="eyebrow">5.2.1 · Improved design results</p>
-          <h2 id="design-heading">CAD model and material</h2>
-          <figure class="figure"><a href="assets/images/mae-3270-cad-dimensions.png"><img src="assets/images/mae-3270-cad-dimensions.png" alt="Dimensioned CAD model of the improved torque wrench" loading="lazy"></a><figcaption>Improved torque wrench CAD model. Dimensions are in inches.</figcaption></figure>
+        <section class="content-section" aria-labelledby="improved-heading">
+          <h2 id="improved-heading">2. Improved Torque Wrench Design</h2>
+          <h3>2.1 CAD Model</h3>
+          <p>We developed the CAD model of our improved torque wrench using Autodesk Fusion 360. For our design, we increased the length and decreased the width of the handle to allow for greater deflection while still meeting the nominal safety factor requirements.</p>
+          <p>The CAD model consists of three separate bodies, those being the handle, the lower portion of the drive, and the upper portion of the drive. We separated the drive into two bodies so that we could apply the displacement boundary condition to only the upper 0.4 inches of the drive in ANSYS.</p>
+          <figure class="figure"><a href="assets/images/mae-3270-cad-dimensions.png"><img src="assets/images/mae-3270-cad-dimensions.png" alt="Isometric view of the improved torque wrench with key dimensions" loading="lazy"></a><figcaption>Figure 3: Isometric view of our improved torque wrench with key dimensions.</figcaption></figure>
+          <div class="table-wrap"><table><thead><tr><th>Design Parameter</th><th>Dimension</th></tr></thead><tbody><tr><td>Overall handle length</td><td>23 in</td></tr><tr><td>Drive center to load point</td><td>22 in</td></tr><tr><td>Handle width</td><td>0.40 in</td></tr><tr><td>Handle thickness</td><td>0.50 in</td></tr><tr><td>Square drive width</td><td>0.375 in</td></tr><tr><td>Total drive height</td><td>0.50 in</td></tr><tr><td>Upper drive height</td><td>0.40 in</td></tr><tr><td>Lower drive height</td><td>0.10 in</td></tr></tbody></table></div>
 
-          <h3 class="subsection">Selected design parameters</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
-            <tbody>
-              <tr><td>Material</td><td>AISI 4340, quenched and tempered</td></tr>
-              <tr><td>Drive center to load point, L</td><td>22 in</td></tr>
-              <tr><td>Overall handle length</td><td>23 in</td></tr>
-              <tr><td>Handle cross-section</td><td>0.40 × 0.50 in</td></tr>
-              <tr><td>Square drive</td><td>0.375 in</td></tr>
-              <tr><td>Rated torque</td><td>600 in-lbf</td></tr>
-            </tbody>
-          </table></div>
+          <h3 class="subsection">2.2 Material Selection and Design Justification</h3>
+          <p>We decided to use AISI 4340 quenched and tempered steel for our improved design due to its high yield strength, fracture toughness, and relatively low material cost. Compared to the M42 steel used in the baseline design, AISI 4340 has approximately 379% greater fracture toughness and costs approximately 85.2% less per pound. This was particularly useful for our design since one of the main issues with the baseline design was its low fracture safety factor.</p>
+          <p>We obtained the material properties from the Granta EduPack 2026 R1 Level 3 MaterialUniverse database.</p>
+          <div class="table-wrap"><table><thead><tr><th>Material Property</th><th>Selected Value</th></tr></thead><tbody><tr><td>Young's modulus</td><td>30.5 × 10⁶ psi</td></tr><tr><td>Poisson's ratio</td><td>0.3265</td></tr><tr><td>Yield strength</td><td>217 ksi</td></tr><tr><td>Ultimate tensile strength</td><td>260 ksi</td></tr><tr><td>Fracture toughness</td><td>71.9 ksi√in</td></tr><tr><td>Fatigue strength at 100,000 cycles</td><td>104 ksi</td></tr><tr><td>Density</td><td>0.284 lb/in³</td></tr><tr><td>Material price</td><td>$0.889/lb</td></tr></tbody></table></div>
+          <p>Since Granta provides a range of values for most material properties, we used the lower bounds for strength and fracture toughness to ensure that we weren't overestimating our safety factors. We used the upper bound for Young's modulus so that we weren't overestimating the deflection of our wrench.</p>
+          <figure class="figure"><a href="assets/images/mae-3270-fatigue-curve.png"><img src="assets/images/mae-3270-fatigue-curve.png" alt="Fatigue strength model for AISI 4340 steel under fully reversed loading" loading="lazy"></a><figcaption>Figure 4: Fatigue strength model for AISI 4340 steel under fully reversed loading.</figcaption></figure>
 
-          <h3 class="subsection">Material properties comparison</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Property</th><th>M42 baseline</th><th>AISI 4340 Granta range</th><th>Design value</th></tr></thead>
-            <tbody>
-              <tr><td>Young's modulus</td><td>32 Mpsi</td><td>29-30.5 Mpsi</td><td>30.5 Mpsi</td></tr>
-              <tr><td>Poisson's ratio</td><td>0.29</td><td>0.32-0.333</td><td>0.3265</td></tr>
-              <tr><td>Yield strength</td><td>N/A</td><td>217-240 ksi</td><td>217 ksi</td></tr>
-              <tr><td>Ultimate tensile strength</td><td>370 ksi</td><td>260-287 ksi</td><td>260 ksi</td></tr>
-              <tr><td>Fracture toughness</td><td>15 ksi√in</td><td>71.9-82.8 ksi√in</td><td>71.9 ksi√in</td></tr>
-              <tr><td>Fatigue strength at 10<sup>5</sup> cycles</td><td>150 ksi</td><td>104-129 ksi</td><td>104 ksi</td></tr>
-              <tr><td>Density</td><td>0.29 lb/in³</td><td>0.282-0.284 lb/in³</td><td>0.284 lb/in³</td></tr>
-              <tr><td>Material price</td><td>$6.00/lb</td><td>$0.630-$0.889/lb</td><td>$0.889/lb</td></tr>
-              <tr><td>Machinability</td><td>Average</td><td>31 sfm machining speed</td><td>31 sfm</td></tr>
-              <tr><td>Recyclability</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-              <tr><td>Freshwater resistance</td><td>Acceptable</td><td>Acceptable</td><td>Acceptable</td></tr>
-            </tbody>
-          </table></div>
-          <p>AISI 4340 quenched and tempered steel was selected for its high fracture toughness, high yield strength, and low material cost. The design values use the minimum strength and fracture-toughness values and the maximum Young's modulus, density, and price from the Granta ranges. The material data source was Granta EduPack 2026 R1, Level 3, MaterialUniverse.</p>
-          <figure class="figure"><a href="assets/images/mae-3270-fatigue-curve.png"><img src="assets/images/mae-3270-fatigue-curve.png" alt="Fatigue strength curve used for the AISI 4340 design" loading="lazy"></a><figcaption>Granta fatigue-strength model for AISI 4340 under fully reversed loading, R = -1, at 10<sup>5</sup> cycles.</figcaption></figure>
+          <h3 class="subsection">Design Iterations</h3>
+          <p>We developed a MATLAB script using the equations from our hand calculations to determine how changing the length, width, and thickness of the handle would affect the performance of the wrench. Using this script, we were able to evaluate 6,400 different geometric configurations, 329 of which met all four nominal handle design requirements.</p>
+          <figure class="figure"><a href="assets/images/mae-3270-design-iterations.png"><img src="assets/images/mae-3270-design-iterations.png" alt="Load point deflection versus handle weight for acceptable designs" loading="lazy"></a><figcaption>Figure 5: Load point deflection vs. handle weight for the 329 acceptable designs.</figcaption></figure>
+          <p>Although the design with the greatest deflection had a deflection of 2.292 inches, its fatigue safety factor was only 1.52, which was very close to the minimum requirement of 1.5. Rather than choosing this design solely based on its deflection, we decided to go with a wider and thicker handle that would give us a greater margin of safety while still meeting the deflection requirement.</p>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Baseline</th><th>Improved</th><th>Requirement</th></tr></thead><tbody><tr><td>Analytical deflection (in)</td><td>0.4214</td><td>1.190</td><td>≥ 1</td></tr><tr><td>Nominal normal stress (ksi)</td><td>35.56</td><td>45.00</td><td>N/A</td></tr><tr><td>Strength safety factor</td><td>10.41</td><td>4.82</td><td>≥ 2</td></tr><tr><td>Fracture safety factor</td><td>1.06</td><td>4.02</td><td>≥ 2</td></tr><tr><td>Fatigue safety factor</td><td>4.22</td><td>2.31</td><td>≥ 1.5</td></tr></tbody></table></div>
+          <p>From our hand calculations, we can see that our improved design meets all four nominal handle design requirements.</p>
 
-          <h3 class="subsection">MATLAB design ranges</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Variable</th><th>Minimum</th><th>Maximum</th><th>Increment</th></tr></thead>
-            <tbody><tr><td>Length, L</td><td>12 in</td><td>24 in</td><td>0.5 in</td></tr><tr><td>Width, h</td><td>0.375 in</td><td>0.75 in</td><td>0.025 in</td></tr><tr><td>Thickness, b</td><td>0.375 in</td><td>0.75 in</td><td>0.025 in</td></tr></tbody>
-          </table></div>
-          <p>MATLAB evaluated 6,400 configurations. Of these, 329 satisfied the nominal deflection and safety-factor requirements.</p>
-
-          <h3 class="subsection">Top 10 acceptable designs</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>L</th><th>h</th><th>b</th><th>δ</th><th>σ<sub>max</sub></th><th>X<sub>0</sub></th><th>X<sub>K</sub></th><th>X<sub>S</sub></th><th>Weight</th><th>Cost</th></tr></thead>
-            <tbody>
-              <tr><td>24</td><td>0.375</td><td>0.375</td><td>2.292</td><td>68.27 ksi</td><td>3.18</td><td>2.65</td><td>1.52</td><td>0.959 lb</td><td>$0.85</td></tr>
-              <tr><td>23.5</td><td>0.375</td><td>0.375</td><td>2.198</td><td>68.27 ksi</td><td>3.18</td><td>2.65</td><td>1.52</td><td>0.939 lb</td><td>$0.83</td></tr>
-              <tr><td>24</td><td>0.375</td><td>0.400</td><td>2.149</td><td>64.00 ksi</td><td>3.39</td><td>2.83</td><td>1.63</td><td>1.022 lb</td><td>$0.91</td></tr>
-              <tr><td>23</td><td>0.375</td><td>0.375</td><td>2.105</td><td>68.27 ksi</td><td>3.18</td><td>2.65</td><td>1.52</td><td>0.919 lb</td><td>$0.82</td></tr>
-              <tr><td>23.5</td><td>0.375</td><td>0.400</td><td>2.060</td><td>64.00 ksi</td><td>3.39</td><td>2.83</td><td>1.63</td><td>1.001 lb</td><td>$0.89</td></tr>
-              <tr><td>24</td><td>0.375</td><td>0.425</td><td>2.022</td><td>60.24 ksi</td><td>3.60</td><td>3.01</td><td>1.73</td><td>1.086 lb</td><td>$0.97</td></tr>
-              <tr><td>22.5</td><td>0.375</td><td>0.375</td><td>2.014</td><td>68.27 ksi</td><td>3.18</td><td>2.65</td><td>1.52</td><td>0.899 lb</td><td>$0.80</td></tr>
-              <tr><td>23</td><td>0.375</td><td>0.400</td><td>1.973</td><td>64.00 ksi</td><td>3.39</td><td>2.83</td><td>1.63</td><td>0.980 lb</td><td>$0.87</td></tr>
-              <tr><td>23.5</td><td>0.375</td><td>0.425</td><td>1.939</td><td>60.24 ksi</td><td>3.60</td><td>3.01</td><td>1.73</td><td>1.064 lb</td><td>$0.95</td></tr>
-              <tr><td>22</td><td>0.375</td><td>0.375</td><td>1.926</td><td>68.27 ksi</td><td>3.18</td><td>2.65</td><td>1.52</td><td>0.879 lb</td><td>$0.78</td></tr>
-            </tbody>
-          </table></div>
-          <figure class="figure"><a href="assets/images/mae-3270-design-iterations.png"><img src="assets/images/mae-3270-design-iterations.png" alt="Scatter plot of load-point deflection against handle weight for acceptable torque-wrench designs" loading="lazy"></a><figcaption>Load-point deflection versus handle weight for the 329 acceptable configurations.</figcaption></figure>
-
-          <h3 class="subsection">Final analytical design calculations</h3>
-          <div class="calculation">
-            Applied force: P = T/L = 600/22 = 27.27 lbf<br>
-            Maximum normal stress: σ<sub>max</sub> = 6T/(bh²) = 6(600)/[(0.50)(0.40)²] = 45.00 ksi<br>
-            Load-point deflection: δ = 4TL²/(Ebh³) = 4(600)(22)²/[(30.5 × 10⁶)(0.50)(0.40)³] = 1.190 in<br>
-            Static safety factor: X<sub>0</sub> = σ<sub>y</sub>/σ<sub>max</sub> = 217/45 = 4.82<br>
-            Stress intensity: K<sub>I</sub> = 1.12(45)√[π(0.04)] = 17.87 ksi√in<br>
-            Fracture safety factor: X<sub>K</sub> = K<sub>IC</sub>/K<sub>I</sub> = 71.9/17.87 = 4.02<br>
-            Fatigue safety factor: X<sub>S</sub> = S<sub>f</sub>/σ<sub>max</sub> = 104/45 = 2.31<br>
-            Analytical handle weight: W = ρLbh = (0.284)(22)(0.50)(0.40) = 1.250 lb<br>
-            Analytical material cost: C = WC<sub>m</sub> = (1.2496)(0.889) = $1.11
-          </div>
-
-          <h3>Analytical design comparison</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Baseline</th><th>Improved</th><th>Requirement</th></tr></thead>
-            <tbody>
-              <tr><td>Deflection</td><td>0.421 in</td><td>1.190 in</td><td>≥ 1 in</td></tr>
-              <tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>45.00 ksi</td><td>-</td></tr>
-              <tr><td>Static safety factor</td><td>10.41</td><td>4.82</td><td>≥ 2</td></tr>
-              <tr><td>Fracture safety factor</td><td>1.06</td><td>4.02</td><td>≥ 2</td></tr>
-              <tr><td>Fatigue safety factor</td><td>4.22</td><td>2.31</td><td>≥ 1.5</td></tr>
-              <tr><td>Handle weight</td><td>1.044 lb</td><td>1.250 lb</td><td>-</td></tr>
-              <tr><td>Material cost</td><td>$6.26</td><td>$1.11</td><td>-</td></tr>
-              <tr><td>Recyclability</td><td>Yes</td><td>Yes</td><td>-</td></tr>
-              <tr><td>Freshwater resistance</td><td>Acceptable</td><td>Acceptable</td><td>-</td></tr>
-              <tr><td>Machinability</td><td>Average</td><td>31 sfm</td><td>-</td></tr>
-            </tbody>
-          </table></div>
-        </section>
-
-        <section class="content-section" aria-labelledby="fem-heading">
-          <p class="eyebrow">Loads, boundary conditions, and FEM</p>
-          <h2 id="fem-heading">Improved-design FEM</h2>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Simulation parameter</th><th>Value</th></tr></thead>
-            <tbody>
-              <tr><td>Material</td><td>AISI 4340, quenched and tempered</td></tr>
-              <tr><td>Young's modulus</td><td>30.5 × 10<sup>6</sup> psi</td></tr>
-              <tr><td>Poisson's ratio</td><td>0.3265</td></tr>
-              <tr><td>Global element size</td><td>0.25 in</td></tr>
-              <tr><td>Drive element size</td><td>0.06 in</td></tr>
-              <tr><td>Mesh method</td><td>MultiZone</td></tr>
-              <tr><td>Boundary condition</td><td>Zero displacement at upper 0.4 in of drive</td></tr>
-              <tr><td>Rated torque</td><td>600 in-lbf</td></tr>
-              <tr><td>Applied force</td><td>27.273 lbf in the Z-direction</td></tr>
-            </tbody>
-          </table></div>
+          <h3 class="subsection">2.3 FEM Loads and Boundary Conditions</h3>
+          <p>After completing our CAD model in Fusion 360, we exported it as a STEP file and imported it into ANSYS. We used shared topology to establish continuity between the three bodies of the wrench.</p>
+          <p>Similar to the baseline design, we constrained the upper 0.4 inches of the drive to have zero displacement. Since we increased the distance from the drive to the load point to 22 inches, we had to recalculate the force necessary to produce a torque of 600 in-lbf.</p>
           <div class="calculation">F = T/L = 600/22 = 27.273 lbf</div>
-          <figure class="figure"><a href="assets/images/mae-3270-loads-boundary.png"><img src="assets/images/mae-3270-loads-boundary.png" alt="ANSYS model showing the fixed support and applied lateral force" loading="lazy"></a><figcaption>Applied force and fixed-support boundary condition.</figcaption></figure>
+          <p>We kept the mesh settings the same as those used for the baseline design to maintain consistency between the two simulations.</p>
+          <div class="table-wrap"><table><thead><tr><th>Simulation Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Analysis type</td><td>Static Structural</td></tr><tr><td>Mesh method</td><td>MultiZone</td></tr><tr><td>Global element size</td><td>0.25 in</td></tr><tr><td>Drive element size</td><td>0.06 in</td></tr><tr><td>Applied force</td><td>27.273 lbf</td></tr><tr><td>Force direction</td><td>Z-axis</td></tr><tr><td>Displacement boundary condition</td><td>Upper 0.4 in of drive</td></tr></tbody></table></div>
+          <figure class="figure"><a href="assets/images/mae-3270-loads-boundary.png"><img src="assets/images/mae-3270-loads-boundary.png" alt="Applied force and displacement boundary conditions" loading="lazy"></a><figcaption>Figure 6: Applied force and displacement boundary conditions of our improved torque wrench.</figcaption></figure>
 
-          <h3 class="subsection">FEM results</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Hand calculation</th><th>FEM</th></tr></thead>
-            <tbody><tr><td>Load-point deflection</td><td>1.190 in</td><td>1.2477 in</td></tr><tr><td>Maximum normal stress</td><td>45.00 ksi</td><td>92.558 ksi</td></tr><tr><td>Maximum von Mises stress</td><td>N/A</td><td>160.93 ksi</td></tr></tbody>
-          </table></div>
-          <div class="figure-grid">
-            <figure class="figure"><a href="assets/images/mae-3270-improved-normal-stress.png"><img src="assets/images/mae-3270-improved-normal-stress.png" alt="Improved torque wrench normal-stress contour showing a maximum of 92.558 ksi" loading="lazy"></a><figcaption>Maximum normal stress: 92.558 ksi.</figcaption></figure>
-            <figure class="figure"><a href="assets/images/mae-3270-improved-deflection.png"><img src="assets/images/mae-3270-improved-deflection.png" alt="Improved torque wrench directional-deformation contour showing 1.2477 inches" loading="lazy"></a><figcaption>Load-point deflection: 1.2477 in.</figcaption></figure>
-          </div>
-          <figure class="figure"><a href="assets/images/mae-3270-improved-von-mises.png"><img src="assets/images/mae-3270-improved-von-mises.png" alt="Improved torque wrench equivalent von Mises stress contour showing 160.93 ksi" loading="lazy"></a><figcaption>Maximum von Mises stress: 160.93 ksi.</figcaption></figure>
+          <h3 class="subsection">2.4 FEM Stress Distribution</h3>
+          <figure class="figure"><a href="assets/images/mae-3270-improved-normal-stress.png"><img src="assets/images/mae-3270-improved-normal-stress.png" alt="X-direction normal stress distribution of the improved torque wrench" loading="lazy"></a><figcaption>Figure 7: X-direction normal stress distribution of our improved torque wrench.</figcaption></figure>
+          <p>The maximum normal stress we obtained from FEM was 92.558 ksi. Similar to the baseline design, we can see that the highest stresses occur near the connection between the drive and the handle.</p>
+          <figure class="figure"><a href="assets/images/mae-3270-improved-deflection.png"><img src="assets/images/mae-3270-improved-deflection.png" alt="Z-directional deformation of the improved torque wrench" loading="lazy"></a><figcaption>Figure 8: Z-directional deformation of our improved torque wrench.</figcaption></figure>
+          <figure class="figure"><a href="assets/images/mae-3270-improved-von-mises.png"><img src="assets/images/mae-3270-improved-von-mises.png" alt="Von Mises stress distribution of the improved torque wrench" loading="lazy"></a><figcaption>Figure 9: Von Mises stress distribution of our improved torque wrench.</figcaption></figure>
 
-          <h3 class="subsection">Analysis of results</h3>
-          <div class="calculation">
-            Deflection difference = [(1.2477 - 1.190)/1.190] × 100 = 4.85%<br>
-            Normal-stress difference = [(92.558 - 45.00)/45.00] × 100 = 105.68%<br>
-            Local strength safety factor = σ<sub>y</sub>/σ<sub>vM</sub> = 217/160.93 = 1.35<br>
-            Sensitivity = δ/T = 1.2477/600 = 0.002080 in/(in-lbf)
-          </div>
-          <p>The FEM deflection is 4.85% greater than the analytical prediction and satisfies the one-inch minimum. The FEM normal stress is higher because of the localized stress concentration near the drive-handle connection. The local von Mises safety factor is below 2, so the drive connection remains a limitation.</p>
+          <h3 class="subsection">2.5 FEM Results and Design Evaluation</h3>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Analytical</th><th>FEM</th></tr></thead><tbody><tr><td>Load point deflection</td><td>1.190 in</td><td>1.2477 in</td></tr><tr><td>Maximum normal stress</td><td>45.00 ksi</td><td>92.558 ksi</td></tr><tr><td>Maximum von Mises stress</td><td>N/A</td><td>160.93 ksi</td></tr></tbody></table></div>
+          <p>The deflection we obtained from FEM was 4.85% higher than our hand-calculated deflection and met the minimum requirement of one inch. The maximum normal stress, however, was 105.68% higher than what we calculated by hand. Similar to the baseline design, this difference can be attributed to the localized stress concentrations that we didn't account for in our hand calculations.</p>
+          <p>Using the maximum von Mises stress obtained from FEM, we calculated the strength safety factor at the region of highest equivalent stress:</p>
+          <div class="calculation">X<sub>0</sub> = σ<sub>y</sub>/σ<sub>vM</sub> = 217/160.93 = 1.35</div>
+          <p>Although the strength safety factor from our hand calculations meets the requirement, the strength safety factor at the maximum localized FEM stress is below 2. If we were to further improve our design, we'd focus on reducing the stress concentrations at the connection between the drive and the handle. One possible way of doing this would be to introduce a fillet at the connection and evaluate its effect through FEM.</p>
 
-          <h3 class="subsection">Comparison with baseline FEM</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Baseline FEM</th><th>Improved FEM</th></tr></thead>
-            <tbody><tr><td>Load-point deflection</td><td>0.46661 in</td><td>1.2477 in</td></tr><tr><td>Maximum normal stress</td><td>96.156 ksi</td><td>92.558 ksi</td></tr><tr><td>Sensitivity</td><td>0.000778 in/(in-lbf)</td><td>0.002080 in/(in-lbf)</td></tr></tbody>
-          </table></div>
-          <p>The improved design increases deflection by 167.4% and reduces maximum normal stress by 3.74% compared with the baseline FEM results.</p>
+          <h3 class="subsection">Comparison with Baseline Design</h3>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Baseline FEM</th><th>Improved FEM</th></tr></thead><tbody><tr><td>Load point deflection (in)</td><td>0.46661</td><td>1.2477</td></tr><tr><td>Maximum normal stress (ksi)</td><td>96.156</td><td>92.558</td></tr><tr><td>Sensitivity (in/(in-lbf))</td><td>0.000778</td><td>0.002080</td></tr></tbody></table></div>
+          <p>Compared to the baseline design, we were able to increase the deflection and sensitivity of the wrench by approximately 167.4% while also decreasing the maximum normal stress obtained from FEM by approximately 3.74%.</p>
 
-          <h3 class="subsection">Design requirements evaluation</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Requirement</th><th>Result</th><th>Status</th></tr></thead>
-            <tbody><tr><td>Deflection ≥ 1 in</td><td>1.2477 in</td><td>Pass (FEM)</td></tr><tr><td>Static safety factor ≥ 2</td><td>4.82</td><td>Pass (nominal analytical)</td></tr><tr><td>Fracture safety factor ≥ 2</td><td>4.02</td><td>Pass (nominal analytical)</td></tr><tr><td>Fatigue safety factor ≥ 1.5</td><td>2.31</td><td>Pass (nominal analytical)</td></tr></tbody>
-          </table></div>
-        </section>
+          <h3 class="subsection">Final Design Requirements</h3>
+          <div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Result</th><th>Status</th></tr></thead><tbody><tr><td>Deflection ≥ 1 in</td><td>1.2477 in</td><td>Pass (FEM)</td></tr><tr><td>Strength safety factor ≥ 2</td><td>4.82</td><td>Pass (nominal analytical)</td></tr><tr><td>Fracture safety factor ≥ 2</td><td>4.02</td><td>Pass (nominal analytical)</td></tr><tr><td>Fatigue safety factor ≥ 1.5</td><td>2.31</td><td>Pass (nominal analytical)</td></tr></tbody></table></div>
+          <p>Overall, our design was able to meet the minimum deflection requirement as well as all three nominal analytical safety factor requirements. However, further analysis and improvements would be necessary to address the localized stresses we observed through FEM before manufacturing and using the wrench.</p>
 
-        <section class="content-section" aria-labelledby="manufacturing-heading">
-          <p class="eyebrow">Weight, cost, and material considerations</p>
-          <h2 id="manufacturing-heading">Economic and environmental considerations</h2>
-          <div class="calculation">
-            Handle volume: V<sub>1</sub> = (23)(0.40)(0.50) = 4.600 in³<br>
-            Drive volume: V<sub>2</sub> = (0.375)(0.375)(0.50) = 0.07031 in³<br>
-            Total volume: V = V<sub>1</sub> + V<sub>2</sub> = 4.6703 in³<br>
-            Weight: W = ρV = (0.284)(4.6703) = 1.326 lb<br>
-            Material cost: C = WC<sub>m</sub> = (1.326)(0.889) = $1.18
-          </div>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Parameter</th><th>Final design</th></tr></thead>
-            <tbody><tr><td>Weight</td><td>1.326 lb</td></tr><tr><td>Estimated material cost</td><td>$1.18</td></tr><tr><td>Recyclability</td><td>Yes</td></tr><tr><td>Recycled fraction in current supply</td><td>40%</td></tr><tr><td>Freshwater corrosion resistance</td><td>Acceptable</td></tr><tr><td>Machining speed</td><td>31 sfm</td></tr></tbody>
-          </table></div>
-          <p>AISI 4340 provides a low material cost, good mechanical properties, and recyclability. A protective coating could improve corrosion resistance. The estimated cost includes raw material only and excludes manufacturing costs.</p>
+          <h3 class="subsection">2.6 Weight, Cost and Material Considerations</h3>
+          <p>To determine the weight and material cost of our design, we calculated the total volume of the wrench using the dimensions of the handle and drive, neglecting any small rounded features.</p>
+          <div class="calculation">V = (23)(0.40)(0.50) + (0.375)²(0.50)<br>V = 4.6703 in³<br><br>Weight:<br>W = ρV = (0.284)(4.6703)<br>W = 1.326 lb<br><br>Material cost:<br>C = (1.326)(0.889)<br>C = $1.18</div>
+          <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Final Design</th></tr></thead><tbody><tr><td>Estimated weight</td><td>1.326 lb</td></tr><tr><td>Estimated raw material cost</td><td>$1.18</td></tr><tr><td>Recyclability</td><td>Yes</td></tr><tr><td>Recycled fraction in current supply</td><td>40%</td></tr><tr><td>Machining speed</td><td>31 sfm</td></tr><tr><td>Freshwater corrosion resistance</td><td>Acceptable</td></tr></tbody></table></div>
+          <p>Aside from the mechanical properties of AISI 4340 steel, another benefit of using this material is its relatively low cost and recyclability. However, the cost we calculated only accounts for the raw material itself and doesn't include the cost of machining, heat treatment, or any other manufacturing processes. Since its freshwater corrosion resistance is rated as acceptable, we could also look into applying a protective coating to improve its corrosion resistance.</p>
         </section>
 
         <section class="content-section" aria-labelledby="reflection-heading">
-          <p class="eyebrow">5.2.2 · Reflection</p>
-          <h2 id="reflection-heading">Reflection questions</h2>
-
-          <h3>1. What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?</h3>
-          <p>If I were to manufacture and sell this torque wrench, I would consider the cost of manufacturing, heat treatment, and any additional processes needed to improve corrosion resistance. From a safety perspective, I would perform physical testing to ensure that the wrench can withstand repeated loading without failure. I would also consider the ergonomics of the handle, the readability of the torque indicator, and the overall appearance of the wrench.</p>
-
-          <h3 class="subsection">2. What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?</h3>
-          <p>I would need a better understanding of the manufacturing processes suitable for AISI 4340 steel, specifically machining and heat treatment. I would also need to learn more about manufacturing tolerances, torque calibration, and the industry standards associated with torque wrenches. Additionally, I would need to account for labor, tooling, and other manufacturing costs to determine the actual cost of producing the wrench.</p>
-
-          <h3 class="subsection">3. Beyond Google searching and AI queries, and if your job depended on it, how would you acquire the required knowledge and skills?</h3>
-          <p>I would reach out to engineers and machinists who have experience designing and manufacturing similar products. I would also refer to engineering textbooks, material databases, industry standards, and technical documentation provided by manufacturers. I believe that gaining hands-on experience through manufacturing and testing prototypes would be particularly useful in understanding aspects of the design that cannot be fully captured through analytical calculations or FEM.</p>
-
-          <h3 class="subsection">4. Why is lifelong learning essential for engineers, and how do you envision approaching continuous learning throughout your career?</h3>
-          <p>Lifelong learning is essential for engineers because manufacturing processes, materials, and engineering technologies are constantly evolving. This project demonstrated that designing a product requires more than just performing calculations, as economic, environmental, and manufacturing considerations also influence design decisions. Throughout my career, I hope to continue developing my technical knowledge through hands-on experience, learning from other engineers, and staying informed about new technologies, particularly those related to design and manufacturing.</p>
-        </section>
-
-        <section class="content-section" aria-labelledby="code-heading">
-          <p class="eyebrow">MATLAB</p>
-          <h2 id="code-heading">Design search code</h2>
-          <p>The script reproduces the baseline calculation, screens the improved geometry, ranks acceptable designs by deflection, and plots the weight-deflection tradeoff.</p>
-          <div class="button-row">
-            <a class="button" href="assets/code/torque_wrench_design.m" download>Download .m file</a>
-            <a class="button" href="assets/documents/mae-3270-matlab-output.pdf">Open code and output PDF</a>
-          </div>
-          <details class="code-panel">
-            <summary>View full MATLAB source</summary>
-            <pre><code id="matlab-code">Loading source…</code></pre>
-          </details>
+          <h2 id="reflection-heading">3. Reflection</h2>
+          <p><strong>1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</strong></p>
+          <p>If I was going to sell and manufacture this torque wrench, I'd consider the cost of manufacturing, heat treatment, and any additional processes that are necessary in improving corrosion resistance. From a safety point of view, I would perform physical testing to ensure that the wrench can withstand repeated loading without failure. I would also consider the ergonomics of the handle, the readability of the torque indicator, and the overall appearance of the wrench.</p>
+          <p class="subsection"><strong>2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?</strong></p>
+          <p>I'd need to gain a better understanding of the different manufacturing processes that can be used for AISI 4340 steel, specifically in regard to machining and heat treatment. I'd also need to learn more about manufacturing tolerances, how torque wrenches are calibrated, and the industry standards that they need to meet. From a cost point of view, I'd need to account for the cost of labor, tooling, and the different manufacturing processes rather than just the cost of the material itself.</p>
+          <p class="subsection"><strong>3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?</strong></p>
+          <p>I'd reach out to engineers and machinists who have experience designing and manufacturing similar products. I'd also refer to engineering textbooks, material databases, industry standards, and technical documentation provided by manufacturers. I think that gaining hands-on experience through manufacturing and testing prototypes would be particularly beneficial, as it would allow me to better understand aspects of the design that we aren't necessarily able to account for through hand calculations or FEM.</p>
+          <p class="subsection"><strong>4. As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?</strong></p>
+          <p>I think that lifelong learning is essential for engineers due to the fact that technology, materials, and manufacturing processes are constantly changing. Through this project, I was able to see that there's a lot more that goes into designing a product than just performing calculations. As someone who's interested in design and manufacturing, I'd like to continue gaining hands-on experience throughout my career, whether that's through working on different projects, learning from other engineers, or familiarizing myself with new technologies and manufacturing processes.</p>
         </section>
 
         <section class="content-section" aria-labelledby="files-heading">
-          <p class="eyebrow">Project files</p>
-          <h2 id="files-heading">Source files, CAD, and ANSYS</h2>
+          <h2 id="files-heading">Supporting Documentation</h2>
           <div class="downloads">
-            <div class="download-card"><a href="assets/documents/mae-3270-project-brief.pdf">Assignment brief</a><p>Original design requirements and portfolio checklist.</p></div>
-            <div class="download-card"><a href="assets/cad/mae3270-torque-wrench.step" download>Improved CAD (.step)</a><p>Neutral 3D CAD exchange file.</p></div>
-            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.dsco" download>Baseline CAD (.dsco)</a><p>ANSYS Discovery/SpaceClaim model.</p></div>
-            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.wbpz" download>Baseline ANSYS archive (.wbpz)</a><p>Packaged baseline Workbench project.</p></div>
-            <div class="download-card"><a href="assets/cad/torque-wrench-improved.wbpz" download>Improved ANSYS archive (.wbpz)</a><p>Packaged improved-design Workbench project.</p></div>
-            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.wbpj" download>Baseline Workbench file (.wbpj)</a><p>Standalone project file for reference.</p></div>
-            <div class="download-card"><a href="assets/cad/torque-wrench-improved.wbpj" download>Improved Workbench file (.wbpj)</a><p>Standalone project file for reference.</p></div>
+            <div class="download-card"><a href="assets/code/torque_wrench_design.m" download>MATLAB design iteration code</a><p>Source code for the baseline and improved design calculations.</p></div>
+            <div class="download-card"><a href="assets/documents/mae-3270-matlab-output.pdf">MATLAB code and results</a><p>Rendered code, results, and iteration plot.</p></div>
+            <div class="download-card"><a href="assets/cad/mae3270-torque-wrench.step" download>Improved torque wrench CAD model</a><p>STEP model used for the improved design.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-baseline.wbpz" download>Baseline ANSYS simulation</a><p>Packaged baseline Workbench project.</p></div>
+            <div class="download-card"><a href="assets/cad/torque-wrench-improved.wbpz" download>Improved ANSYS simulation</a><p>Packaged improved-design Workbench project.</p></div>
           </div>
-
+          <details class="code-panel"><summary>View full MATLAB source</summary><pre><code id="matlab-code">Loading source…</code></pre></details>
         </section>
       </article>
     </main>

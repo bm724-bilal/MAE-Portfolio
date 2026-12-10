@@ -220,19 +220,18 @@
         <section class="content-section" aria-labelledby="baseline-heading">
           <h2 id="baseline-heading">1. Baseline Design</h2>
           <h3>1.1 Analytical Results</h3>
-          <p>The baseline design provided to us consists of an M42 steel handle with a moment arm of 16 inches, a width of 0.45 inches, and a thickness of 0.50 inches. For our hand calculations, we modeled the handle as a uniform rectangular cantilever beam using Euler-Bernoulli beam theory.</p>
-          <p>We assumed that the material behaved linearly elastically, the fatigue loading was fully reversed, and there was an edge crack with a depth of 0.04 inches. We neglected localized stress concentrations and deformation of the drive for our initial calculations.</p>
+          <p>The baseline design provided to us consists of an M42 steel handle with a moment arm of 16 inches, a width of 0.45 inches, and a thickness of 0.50 inches.</p>
+          <p>For our calculations done by hand, we modeled the handle as a uniform rectangular cantilever beam using Euler-Bernoulli beam theory.</p>
+          <p>We also assumed that the material behaved linearly elastically, the fatigue loading was fully reversed, and there was an edge crack with a depth of 0.04 inches. We did decide to neglect localized stress concentrations and deformation of the drive for our initial calculations.</p>
           <p>The equations we used to evaluate the baseline design were:</p>
           <div class="calculation">Applied force: P = T/L<br>Maximum normal stress: σ<sub>max</sub> = 6T/(bh²)<br>Load point deflection: δ = 4TL²/(Ebh³)<br>Strength safety factor: X<sub>0</sub> = σ<sub>u</sub>/σ<sub>max</sub><br>Fracture safety factor: X<sub>K</sub> = K<sub>IC</sub>/[1.12σ<sub>max</sub>√(πa)]<br>Fatigue safety factor: X<sub>S</sub> = S<sub>f</sub>/σ<sub>max</sub></div>
           <p>Using these equations, we obtained the following results:</p>
           <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Baseline Result</th><th>Requirement</th></tr></thead><tbody>
             <tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>N/A</td></tr><tr><td>Load point deflection</td><td>0.4214 in</td><td>≥ 1 in</td></tr><tr><td>Strength safety factor</td><td>10.41</td><td>≥ 2</td></tr><tr><td>Fracture safety factor</td><td>1.06</td><td>≥ 2</td></tr><tr><td>Fatigue safety factor</td><td>4.22</td><td>≥ 1.5</td></tr><tr><td>Estimated handle weight</td><td>1.044 lb</td><td>N/A</td></tr><tr><td>Estimated handle material cost</td><td>$6.26</td><td>N/A</td></tr>
           </tbody></table></div>
-          <p>From our calculations, we can see that the baseline design meets the strength and fatigue requirements but fails to meet the deflection and fracture safety factor requirements. As a result, we wanted to focus on increasing the deflection and fracture resistance of our design without compromising its strength and fatigue resistance.</p>
+          <p>From our calculations, we found that the baseline design meets the strength and fatigue requirements but fails to meet the deflection and fracture safety factor requirements. Because of this, we wanted to focus on increasing the deflection and fracture resistance of our design without compromising its strength and fatigue resistance.</p>
 
           <h3 class="subsection">1.2 Finite Element Analysis</h3>
-          <p>We imported the baseline CAD model provided to us into ANSYS to perform a static structural analysis. We constrained the upper 0.4 inches of the square drive to have zero displacement and applied a lateral force of 37.5 lbf at the load point.</p>
-          <p>We used a MultiZone mesh with a global element size of 0.25 inches and a smaller element size of 0.06 inches at the drive to better capture the stresses in that region.</p>
           <div class="figure-grid">
             <figure class="figure"><a href="assets/images/mae-3270-baseline-deflection.png"><img src="assets/images/mae-3270-baseline-deflection.png" alt="X-directional deformation of the baseline torque wrench" loading="lazy"></a><figcaption>Figure 1: X-directional deformation of the baseline torque wrench.</figcaption></figure>
             <figure class="figure"><a href="assets/images/mae-3270-baseline-normal-stress.png"><img src="assets/images/mae-3270-baseline-normal-stress.png" alt="Z-direction normal stress at the baseline drive-handle connection" loading="lazy"></a><figcaption>Figure 2: Z-direction normal stress distribution at the drive-handle connection.</figcaption></figure>
@@ -241,16 +240,14 @@
 
           <h3 class="subsection">1.3 Comparison of Hand Calculations and FEM</h3>
           <p><strong>How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?</strong></p>
-          <p>The maximum normal stress we obtained from FEM was 170.4% higher than what we obtained from our hand calculations. This large difference can mainly be attributed to the stress concentration at the connection between the drive and the handle, which can be seen in Figure 2. In our hand calculations, we assumed that the handle was a uniform rectangular cantilever beam, meaning that we didn't account for the stress concentrations caused by the actual geometry of the wrench.</p>
+          <p>The maximum normal stress we obtained from FEM was 170.4% higher than what we obtained from our hand calculations. We think that this large difference is due to the stress concentration at the connection between the drive and the handle, which can be seen in Figure 2. In our hand calculations, we assumed that the handle was a uniform rectangular cantilever beam, meaning that we didn't account for the stress concentrations caused by the actual geometry of the wrench.</p>
           <p><strong>How do the FEM and hand-calculated displacements compare? If they differ, why?</strong></p>
-          <p>The displacement we obtained from FEM was 10.73% higher than the displacement we calculated by hand. This difference is likely due to the assumptions we made when using Euler-Bernoulli beam theory, as we neglected shear deformation and deformation of the drive itself. Unlike our hand calculations, FEM accounts for the three-dimensional geometry of the wrench and allows for deformation in other parts of the wrench.</p>
+          <p>The displacement we obtained from FEM was 10.73% higher than the displacement we calculated by hand. We think that this difference is due to the assumptions we made when using Euler-Bernoulli beam theory, as it meant that we needed to neglect shear deformation and deformation of the drive itself. Unlike our hand calculations, FEM accounts for the three-dimensional geometry of the wrench and allows for deformation in other parts of the wrench.</p>
         </section>
 
         <section class="content-section" aria-labelledby="improved-heading">
           <h2 id="improved-heading">2. Improved Torque Wrench Design</h2>
           <h3>2.1 CAD Model</h3>
-          <p>We developed the CAD model of our improved torque wrench using Autodesk Fusion 360. For our design, we increased the length and decreased the width of the handle to allow for greater deflection while still meeting the nominal safety factor requirements.</p>
-          <p>The CAD model consists of three separate bodies, those being the handle, the lower portion of the drive, and the upper portion of the drive. We separated the drive into two bodies so that we could apply the displacement boundary condition to only the upper 0.4 inches of the drive in ANSYS.</p>
           <figure class="figure"><a href="assets/images/mae-3270-cad-dimensions.png"><img src="assets/images/mae-3270-cad-dimensions.png" alt="Isometric view of the improved torque wrench with key dimensions" loading="lazy"></a><figcaption>Figure 3: Isometric view of our improved torque wrench with key dimensions.</figcaption></figure>
           <div class="table-wrap"><table><thead><tr><th>Design Parameter</th><th>Dimension</th></tr></thead><tbody><tr><td>Overall handle length</td><td>23 in</td></tr><tr><td>Drive center to load point</td><td>22 in</td></tr><tr><td>Handle width</td><td>0.40 in</td></tr><tr><td>Handle thickness</td><td>0.50 in</td></tr><tr><td>Square drive width</td><td>0.375 in</td></tr><tr><td>Total drive height</td><td>0.50 in</td></tr><tr><td>Upper drive height</td><td>0.40 in</td></tr><tr><td>Lower drive height</td><td>0.10 in</td></tr></tbody></table></div>
 
@@ -269,10 +266,6 @@
           <p>From our hand calculations, we can see that our improved design meets all four nominal handle design requirements.</p>
 
           <h3 class="subsection">2.3 FEM Loads and Boundary Conditions</h3>
-          <p>After completing our CAD model in Fusion 360, we exported it as a STEP file and imported it into ANSYS. We used shared topology to establish continuity between the three bodies of the wrench.</p>
-          <p>Similar to the baseline design, we constrained the upper 0.4 inches of the drive to have zero displacement. Since we increased the distance from the drive to the load point to 22 inches, we had to recalculate the force necessary to produce a torque of 600 in-lbf.</p>
-          <div class="calculation">F = T/L = 600/22 = 27.273 lbf</div>
-          <p>We kept the mesh settings the same as those used for the baseline design to maintain consistency between the two simulations.</p>
           <div class="table-wrap"><table><thead><tr><th>Simulation Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Analysis type</td><td>Static Structural</td></tr><tr><td>Mesh method</td><td>MultiZone</td></tr><tr><td>Global element size</td><td>0.25 in</td></tr><tr><td>Drive element size</td><td>0.06 in</td></tr><tr><td>Applied force</td><td>27.273 lbf</td></tr><tr><td>Force direction</td><td>Z-axis</td></tr><tr><td>Displacement boundary condition</td><td>Upper 0.4 in of drive</td></tr></tbody></table></div>
           <figure class="figure"><a href="assets/images/mae-3270-loads-boundary.png"><img src="assets/images/mae-3270-loads-boundary.png" alt="Applied force and displacement boundary conditions" loading="lazy"></a><figcaption>Figure 6: Applied force and displacement boundary conditions of our improved torque wrench.</figcaption></figure>
 
@@ -291,17 +284,17 @@
 
           <h3 class="subsection">Comparison with Baseline Design</h3>
           <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Baseline FEM</th><th>Improved FEM</th></tr></thead><tbody><tr><td>Load point deflection (in)</td><td>0.46661</td><td>1.2477</td></tr><tr><td>Maximum normal stress (ksi)</td><td>96.156</td><td>92.558</td></tr><tr><td>Sensitivity (in/(in-lbf))</td><td>0.000778</td><td>0.002080</td></tr></tbody></table></div>
-          <p>Compared to the baseline design, we were able to increase the deflection and sensitivity of the wrench by approximately 167.4% while also decreasing the maximum normal stress obtained from FEM by approximately 3.74%.</p>
+          <p>Compared to the baseline design, we were able to increase the deflection and sensitivity of the wrench by approximately 167.4%. We also decreased the maximum normal stress obtained from FEM by approximately 3.74%.</p>
 
           <h3 class="subsection">Final Design Requirements</h3>
           <div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Result</th><th>Status</th></tr></thead><tbody><tr><td>Deflection ≥ 1 in</td><td>1.2477 in</td><td>Pass (FEM)</td></tr><tr><td>Strength safety factor ≥ 2</td><td>4.82</td><td>Pass (nominal analytical)</td></tr><tr><td>Fracture safety factor ≥ 2</td><td>4.02</td><td>Pass (nominal analytical)</td></tr><tr><td>Fatigue safety factor ≥ 1.5</td><td>2.31</td><td>Pass (nominal analytical)</td></tr></tbody></table></div>
-          <p>Overall, our design was able to meet the minimum deflection requirement as well as all three nominal analytical safety factor requirements. However, further analysis and improvements would be necessary to address the localized stresses we observed through FEM before manufacturing and using the wrench.</p>
+          <p>We found that the overall design met the minimum deflection requirement and all three of the nominal analytical safety factor requirements. We definitely would still need to do further analysis and make improvements to address the localized stresses we observed through FEM before we begin manufacturing.</p>
 
           <h3 class="subsection">2.6 Weight, Cost and Material Considerations</h3>
           <p>To determine the weight and material cost of our design, we calculated the total volume of the wrench using the dimensions of the handle and drive, neglecting any small rounded features.</p>
           <div class="calculation">V = (23)(0.40)(0.50) + (0.375)²(0.50)<br>V = 4.6703 in³<br><br>Weight:<br>W = ρV = (0.284)(4.6703)<br>W = 1.326 lb<br><br>Material cost:<br>C = (1.326)(0.889)<br>C = $1.18</div>
           <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Final Design</th></tr></thead><tbody><tr><td>Estimated weight</td><td>1.326 lb</td></tr><tr><td>Estimated raw material cost</td><td>$1.18</td></tr><tr><td>Recyclability</td><td>Yes</td></tr><tr><td>Recycled fraction in current supply</td><td>40%</td></tr><tr><td>Machining speed</td><td>31 sfm</td></tr><tr><td>Freshwater corrosion resistance</td><td>Acceptable</td></tr></tbody></table></div>
-          <p>Aside from the mechanical properties of AISI 4340 steel, another benefit of using this material is its relatively low cost and recyclability. However, the cost we calculated only accounts for the raw material itself and doesn't include the cost of machining, heat treatment, or any other manufacturing processes. Since its freshwater corrosion resistance is rated as acceptable, we could also look into applying a protective coating to improve its corrosion resistance.</p>
+          <p>Aside from the mechanical properties of AISI 4340 steel, we found that another benefit of using this material is its relatively low cost and recyclability. However, the initial cost we calculated only accounts for the raw material itself and doesn't include the cost of machining, heat treatment, or any other manufacturing processes. Since its freshwater corrosion resistance is rated as acceptable, we want to look into applying a protective coating to improve its corrosion resistance.</p>
         </section>
 
         <section class="content-section" aria-labelledby="reflection-heading">

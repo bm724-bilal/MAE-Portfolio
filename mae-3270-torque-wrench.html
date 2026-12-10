@@ -202,8 +202,7 @@
             <span class="chip">Worked with Diya Sheth</span>
           </div>
           <div class="button-row">
-            <a class="button primary" href="assets/documents/mae-3270-torque-wrench-report.pdf">Open final report</a>
-            <a class="button" href="assets/code/torque_wrench_design.m" download>Download MATLAB code</a>
+            <a class="button primary" href="assets/code/torque_wrench_design.m" download>Download MATLAB code</a>
           </div>
         </header>
 
@@ -215,6 +214,17 @@
             <div class="metric"><span>FEM stress</span><strong>96.156 ksi</strong><small>maximum normal</small></div>
             <div class="metric"><span>Hand deflection</span><strong>0.4214 in</strong><small>at load point</small></div>
             <div class="metric"><span>FEM deflection</span><strong>0.46661 in</strong><small>at load point</small></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Hand-calculation step</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>Applied force: P = T/L</td><td>37.5 lbf</td></tr>
+                <tr><td>Maximum normal stress: σ = Mc/I</td><td>35.56 ksi</td></tr>
+                <tr><td>Load-point deflection: δ = PL³/(3EI)</td><td>0.4214 in</td></tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="figure-grid">
@@ -257,14 +267,20 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Material</th><th>Young's modulus</th><th>Yield strength</th><th>Fracture toughness</th><th>Fatigue strength</th></tr>
+                <tr><th>Material</th><th>Young's modulus</th><th>Poisson's ratio</th><th>Yield strength</th><th>Fracture toughness</th><th>Fatigue strength</th><th>Density</th></tr>
               </thead>
               <tbody>
-                <tr><td>AISI 4340, quenched and tempered</td><td>30.5 × 10<sup>6</sup> psi</td><td>217 ksi</td><td>71.9 ksi√in</td><td>104 ksi</td></tr>
+                <tr><td>AISI 4340, quenched and tempered</td><td>30.5 × 10<sup>6</sup> psi</td><td>0.3265</td><td>217 ksi</td><td>71.9 ksi√in</td><td>104 ksi</td><td>0.284 lb/in³</td></tr>
               </tbody>
             </table>
           </div>
           <p class="note">AISI 4340 offered the best mix of strength, fracture toughness, cost, and recyclability. Fatigue set the analytical stress limit at 69.33 ksi.</p>
+          <figure class="figure">
+            <a href="assets/images/mae-3270-fatigue-curve.png">
+              <img src="assets/images/mae-3270-fatigue-curve.png" alt="Fatigue strength curve used for the AISI 4340 design" loading="lazy">
+            </a>
+            <figcaption>Fully reversed fatigue data used to set the 104 ksi fatigue-strength input.</figcaption>
+          </figure>
         </section>
 
         <section class="content-section" aria-labelledby="fem-heading">
@@ -386,9 +402,8 @@
 
         <section class="content-section" aria-labelledby="files-heading">
           <p class="eyebrow">Project files</p>
-          <h2 id="files-heading">Reports, CAD, and ANSYS</h2>
+          <h2 id="files-heading">Source files, CAD, and ANSYS</h2>
           <div class="downloads">
-            <div class="download-card"><a href="assets/documents/mae-3270-torque-wrench-report.pdf">Final project report</a><p>Complete calculations, selection process, FEM results, and reflection.</p></div>
             <div class="download-card"><a href="assets/documents/mae-3270-project-brief.pdf">Assignment brief</a><p>Original design requirements and portfolio checklist.</p></div>
             <div class="download-card"><a href="assets/cad/mae3270-torque-wrench.step" download>Improved CAD (.step)</a><p>Neutral 3D CAD exchange file.</p></div>
             <div class="download-card"><a href="assets/cad/torque-wrench-baseline.dsco" download>Baseline CAD (.dsco)</a><p>ANSYS Discovery/SpaceClaim model.</p></div>
